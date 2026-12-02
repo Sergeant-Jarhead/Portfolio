@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="_ds/nocturne-897a95d7-965f-4e44-905d-652f7664a635/styles.css">
-<script src="pdf-slides.js"></script>
+<script src="pdf-slides.js"></script><script src="exploded-viewer.js"></script>
 <script src="_ds/nocturne-897a95d7-965f-4e44-905d-652f7664a635/_ds_bundle.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&amp;family=Archivo:wght@700&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>body,body *{cursor:url('assets/pencil-cursor5.png') 6 6,auto !important} body{margin:0;overflow:hidden;background:#fcfcfa;color:var(--color-text);font-family:var(--font-body)} a{color:var(--color-accent-300)} a:hover{color:var(--color-accent-200)}</style>
@@ -268,6 +268,7 @@ class Component extends DCLogic {
     { n: '02', title: 'SIP Game', disc: 'UI / UX', year: 'Ministry of Manpower', cover: 'assets/sip/cover2.png', slug: 'sip', pdf: 'assets/sip/case-study.pdf', tags: ['Brand / graphic'] },
     { n: '05', title: 'Studio Kero', disc: 'Brand / graphic', year: 'Brand identity', cover: 'assets/kero/cover-v3.png', slug: 'kero', pdf: 'assets/kero/00.pdf,assets/kero/01.pdf,assets/kero/02.pdf,assets/kero/03.pdf,assets/kero/04.pdf,assets/kero/05.pdf,assets/kero/06.pdf,assets/kero/07.pdf,assets/kero/08.pdf,assets/kero/09.pdf,assets/kero/10.pdf,assets/kero/11.pdf' },
     { n: '13', title: 'Path X', disc: 'Product', year: 'Enabling Village', cover: 'assets/streamline/cover-1.png', slug: 'pathx', pdf: 'assets/streamline/case-study.pdf', tags: ['UI / UX'] },
+    { n: '23', title: 'Hip Reduction Simulator', disc: 'Product', year: 'NUH', cover: 'assets/hip/cover3.png', slug: 'hip', pdf: 'assets/hip/s01.html,assets/hip/s02.html,assets/hip/s03.html,assets/hip/s04.html,assets/hip/s05.html,assets/hip/s06.html,assets/hip/s07.html,assets/hip/s08.html,assets/hip/s09.html,assets/hip/s10.html,assets/hip/s11.html,assets/hip/s12.html,assets/hip/s13.html,assets/hip/s14.html,assets/hip/s15.html,assets/hip/s16.html,assets/hip/s17.html,assets/hip/s18.html,assets/hip/s19.html' },
     { n: '14', title: 'The Pebble', disc: 'Product', year: 'Microtube × NUS-H', cover: 'assets/restructure/cover4.png', slug: 'pebble', pdf: 'assets/restructure/case-study-v2.pdf', lead: 'assets/restructure/cover4.png', tags: ['UI / UX'] },
     { n: '15', title: 'Lightcase', disc: 'Product', year: 'Modular luggage', cover: 'assets/proj15/cover2.png', slug: 'lightcase', pdf: 'assets/proj15/deck.pdf', replace: '8=assets/proj15/slide8.html' },
     { n: '16', title: 'TRIACT', disc: 'Product', year: 'SCDF Lifesavers', cover: 'assets/proj16/cover5.png', slug: 'triact', pdf: 'assets/proj16/deck.pdf' },
@@ -299,7 +300,7 @@ class Component extends DCLogic {
     if (id === 'e') window.dispatchEvent(new CustomEvent('head:rotate', { detail: { id: 'e', active: this.state.lobe } }));
   }
   get featIdx() {
-    return ['barebone', 'betaspray', 'agedcare', 'steam'].map(s => this.projects.findIndex(p => p.slug === s || (s === 'steam' && /versuni/i.test(p.year + p.title)))).filter(i => i >= 0);
+    return ['barebone', 'betaspray', 'agedcare', 'hip', 'steam', 'stack'].map(s => this.projects.findIndex(p => p.slug === s || (s === 'steam' && /versuni/i.test(p.year + p.title)))).filter(i => i >= 0);
   }
   catCopy = {
     all: { head: 'All the -ers.', desc: 'Every project in one place: apps, identities, print and physical objects. Open any one to see how it came together, from first sketch to the final piece.' },
@@ -339,7 +340,7 @@ class Component extends DCLogic {
   }
   allTop = ['barebone', 'steam', 'meowneki', 'betaspray'];
   allEnd = ['pebble'];
-  discOrder = { 'Product': ['barebone', 'pathx', 'lightcase', 'meowneki', 'triact', 'pentone', 'pebble'] };
+  discOrder = { 'Product': ['barebone', 'hip', 'pathx', 'lightcase', 'meowneki', 'triact', 'pentone', 'pebble'] };
   discIdx(d) {
     const idx = this.projects.map((p, i) => i).filter(i => this.projects[i].disc === d), ord = this.discOrder[d];
     if (!ord) return idx;

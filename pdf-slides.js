@@ -24,6 +24,7 @@
       this.innerHTML = `<div style="padding:40px 0;${LBL}">Loading case study…</div>`;
       const parts = src.split(',').map(s => s.trim());
       if (parts.every(s => /\.(png|jpe?g|webp)$/i.test(s))) return this.loadImgs(parts, st);
+      if (parts.every(s => /\.html$/i.test(s))) return this.loadHtml(parts, st);
       let doc;
       try {
         const eng = this.getAttribute('engine'), L = await lib(eng && !eng.includes('{{') ? eng : undefined), docs = await Promise.all(src.split(',').map(s => L.getDocument(s.trim()).promise));
@@ -88,6 +89,15 @@
       box.appendChild(im); this.appendChild(box);
     });
   };
+  PdfSlides.prototype.loadHtml = function (parts, st) {
+    this.innerHTML = ''; this._io && this._io.disconnect();
+    this._io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { this._io.unobserve(e.target); this.htmlSlide(e.target, e.target.dataset.u); } }), { rootMargin: '900px 0px' });
+    parts.slice(Math.max(0, st - 1)).forEach(u => {
+      const box = document.createElement('div'); box.dataset.u = u;
+      Object.assign(box.style, { width: '100%', aspectRatio: '16 / 9', overflow: 'hidden', background: '#ececec' });
+      this.appendChild(box); this._io.observe(box);
+    });
+  };
   // HTML slide authored on a 1920×1080 canvas, scaled to the box; [data-yt] elements swap to an inline YouTube player on click.
   PdfSlides.prototype.htmlSlide = async function (box, url) {
     const html = await (await fetch(url)).text();
@@ -101,6 +111,8 @@
       el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + el.dataset.yt + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
       el.style.cursor = 'default';
     }, { once: true }));
+    st.querySelectorAll('[data-vplay]').forEach(o => { const v = o.parentNode.querySelector('video'); o.addEventListener('click', () => { o.style.display = 'none'; v.play().catch(() => {}); }); v.addEventListener('play', () => { o.style.display = 'none'; }); });
+    st.querySelectorAll('[data-vtoggle]').forEach(t => { const v = t.parentNode.querySelector('video'); t.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); }); });
   };
   customElements.define('pdf-slides', PdfSlides);
 })();
