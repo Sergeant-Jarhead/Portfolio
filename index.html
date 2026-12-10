@@ -10,6 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="_ds/nocturne-897a95d7-965f-4e44-905d-652f7664a635/styles.css">
 <script src="pdf-slides.js"></script><script src="exploded-viewer.js"></script>
+<script src="explore-mock.js"></script>
 <script src="_ds/nocturne-897a95d7-965f-4e44-905d-652f7664a635/_ds_bundle.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&amp;family=Archivo:wght@700&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>body,body *{cursor:url('assets/pencil-cursor5.png') 6 6,auto !important} body{margin:0;overflow:hidden;background:#fcfcfa;color:var(--color-text);font-family:var(--font-body)} a{color:var(--color-accent-300)} a:hover{color:var(--color-accent-200)}</style>
@@ -264,7 +265,7 @@ class Component extends DCLogic {
   }
   refC = React.createRef();
   projects = [
-    { n: '01', title: 'STEAM-ID', disc: 'UI / UX', year: 'Versuni', cover: 'assets/versuni/cover4.png', slug: 'steam', pdf: 'assets/versuni/case-study.pdf', heroCover: true, tags: ['Product'] },
+    { n: '01', title: 'STEAM-ID', disc: 'UI / UX', year: 'Versuni', cover: 'assets/versuni/cover4.png', slug: 'steam', pdf: 'assets/versuni/v4/s01.html,assets/versuni/v4/s02.html,assets/versuni/v4/s03.html,assets/versuni/v4/s04.html,assets/versuni/v4/s05.html,assets/versuni/v4/s06.html,assets/versuni/v4/s07.html,assets/versuni/v4/s08.html,assets/versuni/v4/s09.html,assets/versuni/v4/s10.html,assets/versuni/v4/s11.html,assets/versuni/v4/s12.html,assets/versuni/v4/s13.html,assets/versuni/v4/s14.html,assets/versuni/v4/s15.html,assets/versuni/v4/s16.html,assets/versuni/v4/s17.html,assets/versuni/v4/s18.html,assets/versuni/v4/s19.html,assets/versuni/v4/s20.html,assets/versuni/v4/s21.html,assets/versuni/v4/s22.html', heroCover: true, tags: ['Product'] },
     { n: '02', title: 'SIP Game', disc: 'UI / UX', year: 'Ministry of Manpower', cover: 'assets/sip/cover2.png', slug: 'sip', pdf: 'assets/sip/case-study.pdf', tags: ['Brand / graphic'] },
     { n: '05', title: 'Studio Kero', disc: 'Brand / graphic', year: 'Brand identity', cover: 'assets/kero/cover-v3.png', slug: 'kero', pdf: 'assets/kero/00.pdf,assets/kero/01.pdf,assets/kero/02.pdf,assets/kero/03.pdf,assets/kero/04.pdf,assets/kero/05.pdf,assets/kero/06.pdf,assets/kero/07.pdf,assets/kero/08.pdf,assets/kero/09.pdf,assets/kero/10.pdf,assets/kero/11.pdf' },
     { n: '13', title: 'Path X', disc: 'Product', year: 'Enabling Village', cover: 'assets/streamline/cover-1.png', slug: 'pathx', pdf: 'assets/streamline/case-study.pdf', tags: ['UI / UX'] },
@@ -300,7 +301,7 @@ class Component extends DCLogic {
     if (id === 'e') window.dispatchEvent(new CustomEvent('head:rotate', { detail: { id: 'e', active: this.state.lobe } }));
   }
   get featIdx() {
-    return ['barebone', 'betaspray', 'agedcare', 'hip', 'steam', 'stack'].map(s => this.projects.findIndex(p => p.slug === s || (s === 'steam' && /versuni/i.test(p.year + p.title)))).filter(i => i >= 0);
+    return ['barebone', 'betaspray', 'steam', 'hip', 'agedcare', 'stack'].map(s => this.projects.findIndex(p => p.slug === s || (s === 'steam' && /versuni/i.test(p.year + p.title)))).filter(i => i >= 0);
   }
   catCopy = {
     all: { head: 'All the -ers.', desc: 'Every project in one place: apps, identities, print and physical objects. Open any one to see how it came together, from first sketch to the final piece.' },
