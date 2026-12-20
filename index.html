@@ -13,11 +13,12 @@
 <script src="explore-mock.js"></script>
 <script src="_ds/nocturne-897a95d7-965f-4e44-905d-652f7664a635/_ds_bundle.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&amp;family=Archivo:wght@700&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&amp;family=Rubik:wght@500;600&amp;display=swap" rel="stylesheet">
-<style>body,body *{cursor:url('assets/pencil-cursor5.png') 6 6,auto !important} body{margin:0;overflow:hidden;background:#fcfcfa;color:var(--color-text);font-family:var(--font-body)} a{color:var(--color-accent-300)} a:hover{color:var(--color-accent-200)}</style>
+<style>body,body *{cursor:url('assets/pencil-cursor5.png') 6 6,auto !important} @keyframes pkUp{from{transform:translateY(105%)}to{transform:translateY(0)}} @keyframes mIn{from{opacity:0}to{opacity:1}} body{margin:0;overflow:hidden;background:#fcfcfa;color:var(--color-text);font-family:var(--font-body)} a{color:var(--color-accent-300)} a:hover{color:var(--color-accent-200)}</style>
 </helmet>
 <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-<div style="position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:url('canvas-weave.svg') 0 0/6px 6px,#fcfcfa;color:#1a3fd6;font-family:'Nunito',var(--font-body)">
-  <div style="position:sticky;top:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 20px 6px;background:#fcfcfa">
+<div ref="{{ mScRef }}" onScroll="{{ mOnScroll }}" style="position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:url('canvas-weave.svg') 0 0/6px 6px,#fcfcfa;color:#1a3fd6;font-family:'Nunito',var(--font-body)">
+  <div style="position:sticky;top:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:2px;height:99px;box-sizing:border-box;padding:14px 20px 6px;background:#fcfcfa">
+    <div style="position:absolute;left:0;right:0;bottom:-2px;height:{{ mLineH }};border-radius:2px;background:#1a3fd6;opacity:{{ mNavLine }};transition:opacity .2s"></div>
     <div style="font-size:22px;line-height:1.5;font-family:'Beth Ellen',var(--font-body);white-space:nowrap">Jared Sim</div>
     <div style="display:flex;justify-content:center;gap:28px">
       <button onClick="{{ goWork }}" style="background:none;border:0;color:{{ workFg }};font-size:17px;line-height:1.3;font-family:'Beth Ellen',var(--font-body);min-height:44px;padding:0 6px;cursor:pointer;white-space:nowrap">Work</button>
@@ -25,26 +26,46 @@
       <button onClick="{{ goContact }}" style="background:none;border:0;color:{{ contactFg }};font-size:17px;line-height:1.3;font-family:'Beth Ellen',var(--font-body);min-height:44px;padding:0 6px;cursor:pointer;white-space:nowrap">Contact</button>
     </div>
   </div>
-  <sc-if value="{{ mWork }}" hint-placeholder-val="{{ true }}">
-    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px 24px 24px;text-align:center">
-      <svg viewBox="40 90 440 390" width="170" height="151" style="display:block;overflow:visible">
-        <ellipse cx="256" cy="302" rx="142" ry="137" fill="#fcfcfa"></ellipse>
-        <ellipse cx="250" cy="172" rx="116" ry="82" fill="#fcfcfa"></ellipse>
-        <image href="assets/face-hd.png" x="0" y="0" width="516" height="480"></image>
-        <path d="M158 270Q178 246 214 258" stroke="#1a3fd6" stroke-width="8.5" stroke-linecap="round" fill="none"></path>
-        <path d="M252 266Q274 244 312 256" stroke="#1a3fd6" stroke-width="8.5" stroke-linecap="round" fill="none"></path>
-        <ellipse cx="186" cy="281" rx="9.5" ry="{{ pupRy }}" fill="#1a3fd6"></ellipse>
-        <ellipse cx="282" cy="277" rx="9.5" ry="{{ pupRy }}" fill="#1a3fd6"></ellipse>
-      </svg>
+  <div aria-hidden="true" style="opacity:{{ mFade }};transition:opacity .7s ease .25s;position:sticky;top:{{ mBnStick }};z-index:6;height:{{ mBnH }};overflow-x:clip;background:url('canvas-weave.svg') 0 0/6px 6px,#fcfcfa;box-shadow:0 10px 12px -6px #fcfcfa">
+    <div style="position:absolute;left:50%;top:0;width:1280px;height:340px;transform:{{ mBnTf }};transform-origin:50% 0">
+      <div style="position:absolute;left:-320px;top:78px;width:1920px;height:168px;background:url('assets/banner-strip.webp') 0 0/100% 100% no-repeat"></div>
+      <div style="position:absolute;left:50%;top:83px;z-index:8;width:279px;height:155px;margin-left:-139.5px;clip-path:polygon(-80px -240px,359px -240px,357.5px 155.4px,351.5px 155.4px,345.5px 155.4px,339.5px 155.4px,333.5px 155.4px,327.5px 155.4px,321.5px 155.4px,315.5px 155.4px,309.5px 155.4px,303.5px 155.4px,297.5px 155.4px,291.5px 155.4px,285.5px 155.4px,279.5px 155.4px,273.5px 155.4px,267.5px 155.4px,261.5px 154.7px,255.5px 154.7px,249.5px 154.7px,243.5px 154.7px,237.5px 154.7px,231.5px 154.7px,225.5px 154.7px,219.5px 154.7px,213.5px 154.7px,207.5px 154.7px,201.5px 154.7px,195.5px 154.7px,189.5px 154px,183.5px 154px,177.5px 154px,171.5px 154px,165.5px 154px,159.5px 154px,153.5px 154px,147.5px 154px,141.5px 154px,135.5px 154px,129.5px 154px,123.5px 153.4px,117.5px 153.4px,111.5px 153.4px,105.5px 153.4px,99.5px 153.4px,93.5px 153.4px,87.5px 153.4px,81.5px 153.4px,75.5px 153.4px,69.5px 153.4px,63.5px 153.4px,57.5px 153.4px,51.5px 153.4px,45.5px 153.4px,39.5px 153.4px,33.5px 153.4px,27.5px 153.4px,21.5px 153.4px,15.5px 153.4px,9.5px 153.4px,3.5px 153.4px,-2.5px 153.4px,-8.5px 153.4px,-14.5px 153.4px,-20.5px 153.4px,-26.5px 153.4px,-32.5px 153.4px,-38.5px 153.4px,-44.5px 153.4px,-50.5px 153.4px,-56.5px 153.4px,-62.5px 153.4px,-68.5px 153.4px,-74.5px 153.4px,-80.5px 154px);pointer-events:none;opacity:{{ headOp }};transition:opacity .5s ease .2s">
+        <div style="height:100%;transform:{{ headTf }};transition:transform .45s cubic-bezier(.3,1.45,.5,1)">
+        
+        <div style="height:100%;animation:pkUp 1.1s cubic-bezier(.3,1.25,.5,1) .35s both">
+          
+        <svg viewBox="40 60 450 250" width="279" height="155" style="display:block;overflow:visible">
+            
+            <image href="assets/face-fill.webp" x="0" y="0" width="516" height="480"></image>
+            <image href="assets/face-hd.png" x="0" y="0" width="516" height="480"></image>
+            <g transform="{{ browTf }}">
+              <path d="M158 270Q178 246 214 258" stroke="#1a3fd6" stroke-width="8.5" stroke-linecap="round" fill="none"></path>
+              <path d="M252 266Q274 244 312 256" stroke="#1a3fd6" stroke-width="8.5" stroke-linecap="round" fill="none"></path>
+            </g>
+            <ellipse cx="{{ pl.x }}" cy="{{ pl.y }}" rx="9.5" ry="{{ pupRy }}" fill="#1a3fd6" style="opacity:{{ pupOp }};transition:opacity .15s"></ellipse>
+            <ellipse cx="{{ pr.x }}" cy="{{ pr.y }}" rx="9.5" ry="{{ pupRy }}" fill="#1a3fd6" style="opacity:{{ pupOp }};transition:opacity .15s"></ellipse>
+            <g style="opacity:{{ mouthOp }};transition:opacity .12s"><ellipse cx="242" cy="382" rx="56" ry="28" fill="#fcfcfa"></ellipse></g>
+            <circle cx="184" cy="380" r="4.5" fill="#1a3fd6"></circle>
+            <circle cx="318" cy="380" r="4.5" fill="#1a3fd6"></circle>
+            <g transform="translate(242 382)"><g style="transform:{{ mouthTf }};transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.3,1.7,.5,1)"><ellipse cx="0" cy="0" rx="17" ry="23" fill="#1a3fd6"></ellipse><ellipse cx="0" cy="5" rx="9" ry="12" fill="#fcfcfa"></ellipse></g></g>
+            <g transform="{{ starL }}"><g style="transform:{{ starTf }};transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.7,.5,1)"><path d="M0 -25C3 -7 7 -3 25 0C7 3 3 7 0 25C-3 7 -7 3 -25 0C-7 -3 -3 -7 0 -25Z" fill="#1a3fd6" stroke="#1a3fd6" stroke-width="4" stroke-linejoin="round"></path></g></g>
+            <g transform="{{ starR }}"><g style="transform:{{ starTf }};transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.7,.5,1)"><path d="M0 -25C3 -7 7 -3 25 0C7 3 3 7 0 25C-3 7 -7 3 -25 0C-7 -3 -3 -7 0 -25Z" fill="#1a3fd6" stroke="#1a3fd6" stroke-width="4" stroke-linejoin="round"></path></g></g>
+          </svg></div></div></div>
+      <svg viewBox="0 0 1280 340" width="1280" height="340" style="position:absolute;left:0;top:0;z-index:9;overflow:visible;pointer-events:none;opacity:{{ headOp }};transition:opacity .6s ease .3s"><defs><filter id="pkRoughM" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="340"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="0.95" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs><g filter="url(#pkRoughM)"><g transform="translate(413.1 203.92) scale(0.82)"><path d="M92 30C100 27.5 116 27.5 124 29.5A8.5 8.5 0 0 1 124 46.5C116 47 100 47 92 46Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M22 42.5A9.0 9.0 0 0 1 40 42.5L40 55.0A9.0 9.0 0 0 1 22 55.0Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M40 39.0A10.5 10.5 0 0 1 61 39.0L61 60.5A10.5 10.5 0 0 1 40 60.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M61 36.5A10.5 10.5 0 0 1 82 36.5L82 63.5A10.5 10.5 0 0 1 61 63.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M82 39.0A10.5 10.5 0 0 1 103 39.0L103 60.5A10.5 10.5 0 0 1 82 60.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path></g><g transform="translate(866.9 203.92) scale(-0.82 0.82)"><path d="M92 30C100 27.5 116 27.5 124 29.5A8.5 8.5 0 0 1 124 46.5C116 47 100 47 92 46Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M22 42.5A9.0 9.0 0 0 1 40 42.5L40 55.0A9.0 9.0 0 0 1 22 55.0Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M40 39.0A10.5 10.5 0 0 1 61 39.0L61 60.5A10.5 10.5 0 0 1 40 60.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M61 36.5A10.5 10.5 0 0 1 82 36.5L82 63.5A10.5 10.5 0 0 1 61 63.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M82 39.0A10.5 10.5 0 0 1 103 39.0L103 60.5A10.5 10.5 0 0 1 82 60.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path></g></g></svg>
     </div>
-    <div style="position:sticky;top:98px;z-index:5;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:8px 24px 14px;background:#fcfcfa;box-shadow:0 14px 14px -4px #fcfcfa">
+  </div>
+  <sc-if value="{{ mWork }}" hint-placeholder-val="{{ true }}">
+    <h1 style="opacity:{{ mFade }};transition:opacity .7s ease .25s;margin:4px 0 0;text-align:center;font-size:40px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Work</h1>
+    <div style="opacity:{{ mFade }};transition:opacity .7s ease .25s;position:sticky;top:{{ mChipTop }};z-index:5;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 24px 12px;background:#fcfcfa;box-shadow:0 14px 14px -4px #fcfcfa">
+      <div style="display:flex;gap:20px;margin:0 auto">
       <sc-for list="{{ mChips }}" as="c" hint-placeholder-count="6">
         <button onClick="{{ c.pick }}" style="flex:none;background:none;border:0;min-height:44px;padding:0 4px;color:{{ c.fg }};font-size:20px;line-height:1.3;font-family:'Beth Ellen',var(--font-body);cursor:pointer;white-space:nowrap">{{ c.disc }}</button>
       </sc-for>
+      </div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:36px;padding:20px 24px 64px">
+    <div style="opacity:{{ mFade }};transition:opacity .7s ease .25s;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:36px;padding:20px 24px 64px">
       <sc-for list="{{ mCards }}" as="p" hint-placeholder-count="4">
-        <button onClick="{{ p.open }}" style="display:flex;flex-direction:column;gap:6px;text-align:left;background:none;border:0;padding:0;color:#4a5fc1;cursor:pointer;font-family:inherit">
+        <button onClick="{{ p.open }}" style="display:flex;flex-direction:column;gap:6px;text-align:left;background:none;border:0;padding:0;color:#4a5fc1;cursor:pointer;font-family:inherit;transform:{{ p.press }};transition:transform .18s ease">
           <span style="position:relative;display:block;width:100%;aspect-ratio:23/15;border-radius:8px;overflow:hidden;background:{{ p.thumb }}"><sc-if value="{{ p.hasOrg }}"><span style="position:absolute;right:10px;bottom:10px;box-sizing:border-box;width:85px;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 6px;border-radius:5px;background:rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(10,20,60,.18);pointer-events:none"><span style="font:800 6.5px/1 'Nunito',var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:#4a5fc1">{{ p.orgKind }}</span><img src="{{ p.orgLogo }}" alt="{{ p.orgName }}" style="display:block;width:72px;height:22px;object-fit:contain;object-position:center"></span></sc-if></span>
           <span style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;color:#1a3fd6"><span style="font-size:22px;line-height:1.5;font-family:'Beth Ellen',var(--font-body)">{{ p.title }}</span></span>
           <span style="font:600 13px/1.3 'Nunito',var(--font-body)">{{ p.tagLine }}</span>
@@ -53,30 +74,63 @@
     </div>
   </sc-if>
   <sc-if value="{{ mAbout }}" hint-placeholder-val="{{ false }}">
-    <div style="display:flex;flex-direction:column;gap:16px;padding:28px 20px 48px;max-width:560px">
-      <h1 style="margin:0;font-size:40px;font-weight:400;line-height:1.4;font-family:'Beth Ellen',var(--font-body)">About me</h1>
+    <h1 style="margin:4px 0 0;text-align:center;font-size:40px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">About me</h1>
+    <div style="display:flex;flex-direction:column;gap:0;padding:18px 24px 56px;max-width:560px;margin:0 auto;box-sizing:border-box">
       <div style="position:relative;align-self:center;width:220px;padding:8px 8px 32px;background:#fff;border-radius:4px;transform:rotate(2.5deg);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 36px -20px rgba(26,63,214,.4)">
-        <div onClick="{{ toggleDoodle }}" onMouseMove="{{ doodleMove }}" style="position:relative;width:100%;aspect-ratio:2/3;overflow:hidden;border-radius:2px;cursor:pointer"><img src="assets/jared-about-plain.png" alt="Jared at a desk with prototypes and tools" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:80% 40%"><img src="assets/jared-about-doodle.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:80% 40%;clip-path:{{ doodleClip }};transition:clip-path 2.6s cubic-bezier(.45,0,.25,1)"><img ref="{{ hoverRef }}" src="assets/jared-about-doodle.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:80% 40%;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)"></div>
+        <div style="position:relative;width:100%;aspect-ratio:2/3;border-radius:2px"><div style="position:absolute;inset:0;overflow:hidden;border-radius:2px"><img src="assets/jared-about-plain.png" alt="Jared at a desk with prototypes and tools" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:80% 40%"><img src="assets/jared-about-doodle-blue.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:80% 40%;clip-path:{{ doodleClip }};transition:clip-path 2.6s cubic-bezier(.45,0,.25,1)"></div><sc-if value="{{ stkOn }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 544 508" aria-label="Peel the sticker" onPointerDown="{{ stkDown }}" onPointerEnter="{{ stkEnter }}" onPointerLeave="{{ stkLeave }}" style="position:absolute;left:22.00%;top:14.28%;width:51.81%;height:32.34%;overflow:visible;cursor:grab;touch-action:none;transform:{{ stkFly }};opacity:{{ stkOp }};transition:transform .55s cubic-bezier(.5,0,.8,.4),opacity .55s ease-in;filter:drop-shadow(0 1.5px 1.5px rgba(10,20,60,.3))"><defs><clipPath id="stkF" clipPathUnits="userSpaceOnUse"><polygon points="{{ stk.front }}"></polygon></clipPath><clipPath id="stkB" clipPathUnits="userSpaceOnUse"><polygon points="{{ stk.flap }}"></polygon></clipPath></defs><image href="assets/sticker-face.webp" x="0" y="0" width="544" height="508" clip-path="url(#stkF)"></image><g transform="{{ stk.m }}" style="filter:drop-shadow(-3px 4px 4px rgba(10,20,60,.28))"><image href="assets/sticker-back.webp" x="0" y="0" width="544" height="508" clip-path="url(#stkB)"></image></g></svg></sc-if></div>
         <div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:16px;font-family:'Beth Ellen',var(--font-body)">that’s me!</div>
       </div>
-      <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">I’m Jared, a designer based in Singapore, and I’m a lot of “-ers”. A listener and an observer first: I work closely with users to pick up the behaviours and needs they don’t say out loud. Then a communicator, an iterator and a tinkerer, testing ideas early and often until something unexpected turns up. It’s a simple way of working, but it’s how I naturally get along with people, and it lands on solutions that solve the client’s real problem without compromise.</p>
-      <div style="display:flex;flex-direction:column;gap:24px;margin-top:12px">
+      <h2 style="margin:30px 0 4px;font-size:26px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Who I am</h2>
+      <p style="margin:0;font-size:16px;line-height:1.55;color:#1a3fd6;text-wrap:pretty">I’m Jared, a Singapore-based designer who’s a lot of “-ers”. A listener and observer first, I work closely with users to pick up the needs they don’t say out loud. Then a communicator, iterator and tinkerer, I test ideas early and often until something unexpected turns up, and land on solutions that solve the real problem instead of the obvious one.</p>
+      <h2 style="margin:26px 0 6px;font-size:26px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Education</h2>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ aboutEdu }}" as="e" hint-placeholder-count="2">
+          <div>
+            <div style="font-size:16px;line-height:1.35;color:#1a3fd6">{{ e.org }}</div>
+            <div style="margin-top:2px;font-size:13.5px;line-height:1.35;color:#4a5fc1">{{ e.role }}</div>
+            <div style="margin-top:1px;font-size:12.5px;line-height:1.35;color:#7f8dd6">{{ e.when }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <h2 style="margin:26px 0 8px;font-size:26px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Experience</h2>
+      <div style="position:relative;padding-left:24px">
+        <div style="position:absolute;left:5px;top:10px;bottom:64px;width:2.5px;border-radius:2px;background:#1a3fd6"></div>
+        <sc-for list="{{ aboutJobs }}" as="j" hint-placeholder-count="6">
+          <div style="position:relative;padding-bottom:16px">
+            <div style="position:absolute;left:-24px;top:5px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:#fcfcfa;border:2.5px solid #1a3fd6"></div>
+            <div style="font-size:16px;line-height:1.35;color:#1a3fd6">{{ j.org }}</div>
+            <div style="margin-top:2px;font-size:13.5px;line-height:1.35;color:#4a5fc1">{{ j.role }}</div>
+            <div style="margin-top:1px;font-size:12.5px;line-height:1.35;color:#7f8dd6">{{ j.when }}</div>
+          </div>
+        </sc-for>
       </div>
     </div>
   </sc-if>
   <sc-if value="{{ mContact }}" hint-placeholder-val="{{ false }}">
-    <div style="display:flex;flex-direction:column;gap:12px;padding:28px 20px 48px;max-width:560px">
-      <h1 style="margin:0;font-size:40px;font-weight:400;line-height:1.4;font-family:'Beth Ellen',var(--font-body)">Contact me</h1>
-      <p style="margin:0 0 8px;font-size:16px;line-height:1.55">Find more of my work and get in touch here.</p>
-      <a href="mailto:studiojarhead@gmail.com" style="display:flex;align-items:center;gap:14px;min-height:64px;padding:0 16px;border:1px solid rgba(26,63,214,.35);border-radius:10px;color:#1a3fd6;text-decoration:none"><span style="width:28px;height:28px;flex:none;background:#1a3fd6;-webkit-mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/regular/envelope.svg') center/contain no-repeat;mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/regular/envelope.svg') center/contain no-repeat"></span><span style="flex:1;font-size:20px;font-family:'Beth Ellen',var(--font-body)">Email</span><span style="font:700 13px 'Nunito',var(--font-body);color:#4a5fc1">studiojarhead@gmail.com</span></a>
-      <a href="https://www.linkedin.com/in/sim-jared/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;min-height:64px;padding:0 16px;border:1px solid rgba(26,63,214,.35);border-radius:10px;color:#1a3fd6;text-decoration:none"><span style="width:28px;height:28px;flex:none;background:#1a3fd6;-webkit-mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/linkedin.svg') center/contain no-repeat;mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/linkedin.svg') center/contain no-repeat"></span><span style="flex:1;font-size:20px;font-family:'Beth Ellen',var(--font-body)">LinkedIn</span><span style="font:700 13px 'Nunito',var(--font-body);color:#4a5fc1">sim-jared</span></a>
-      <a href="https://www.behance.net/jaredsim1" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;min-height:64px;padding:0 16px;border:1px solid rgba(26,63,214,.35);border-radius:10px;color:#1a3fd6;text-decoration:none"><span style="width:28px;height:28px;flex:none;background:#1a3fd6;-webkit-mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/behance.svg') center/contain no-repeat;mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/behance.svg') center/contain no-repeat"></span><span style="flex:1;font-size:20px;font-family:'Beth Ellen',var(--font-body)">Behance</span><span style="font:700 13px 'Nunito',var(--font-body);color:#4a5fc1">jaredsim1</span></a>
-      <a href="https://www.instagram.com/captain_arthead/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;min-height:64px;padding:0 16px;border:1px solid rgba(26,63,214,.35);border-radius:10px;color:#1a3fd6;text-decoration:none"><span style="width:28px;height:28px;flex:none;background:#1a3fd6;-webkit-mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/instagram.svg') center/contain no-repeat;mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/instagram.svg') center/contain no-repeat"></span><span style="flex:1;font-size:20px;font-family:'Beth Ellen',var(--font-body)">Instagram</span><span style="font:700 13px 'Nunito',var(--font-body);color:#4a5fc1">@captain_arthead</span></a>
+    <h1 style="margin:4px 0 0;text-align:center;font-size:40px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Contact me</h1>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 24px 56px;max-width:560px;margin:0 auto;box-sizing:border-box;text-align:center">
+      <p style="margin:0;font-size:16px;line-height:1.55;color:#4a5fc1;text-wrap:balance">Whether it’s a role, a project or just a chat about design, I’d love to hear from you.</p>
+      <button onClick="{{ copyEmail }}" title="Copy my email" style="margin-top:12px;max-width:100%;background:none;border:0;padding:2px 4px 8px;cursor:pointer;color:#1a3fd6;font-size:{{ mEmailFs }};line-height:1.3;font-family:'Beth Ellen',var(--font-body);white-space:nowrap;border-bottom:2px dashed rgba(26,63,214,.35);border-radius:0">studiojarhead@gmail.com</button>
+      <span style="margin-top:-2px;font-size:13px;line-height:1.3;color:{{ emailHintFg }};font-weight:600;letter-spacing:.02em;transition:color .2s">{{ emailHint }}</span>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin-top:26px;text-align:left">
+        <a href="https://www.linkedin.com/in/sim-jared/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:6px;min-width:0;color:#4a5fc1;text-decoration:none">
+          <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1/1;border-radius:6px;border:1px solid rgba(26,63,214,.35);background:#fcfcfa"><svg viewBox="0 0 448 512" width="34" height="34" fill="#1a3fd6" aria-hidden="true" style="display:block;"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg><span style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 10.5px 'Nunito',var(--font-body);color:#4a5fc1">sim-jared</span></span>
+          <span style="font-size:17px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);white-space:nowrap">LinkedIn</span>
+        </a>
+        <a href="https://www.behance.net/jaredsim1" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:6px;min-width:0;color:#4a5fc1;text-decoration:none">
+          <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1/1;border-radius:6px;border:1px solid rgba(26,63,214,.35);background:#fcfcfa"><svg viewBox="0 0 576 512" width="34" height="34" fill="#1a3fd6" aria-hidden="true" style="display:block;"><path d="M232 237.2c31.8-15.2 48.4-38.2 48.4-74 0-70.6-52.6-87.8-113.3-87.8H0v354.4h171.8c64.4 0 124.9-30.9 124.9-102.9 0-44.5-21.1-77.4-64.7-89.7zM77.9 135.9H151c28.1 0 53.4 7.9 53.4 40.5 0 30.1-19.7 42.2-47.5 42.2h-79v-82.7zm83.3 233.7H77.9V272h84.9c34.3 0 56 14.3 56 50.6 0 35.8-25.9 47-57.6 47zm358.5-240.7H376V94h143.7v34.9zM576 305.2c0-75.9-44.4-139.2-124.9-139.2-78.2 0-131.3 58.8-131.3 135.8 0 79.9 50.3 134.7 131.3 134.7 61.3 0 101-27.6 120.1-86.3H509c-6.7 21.9-34.3 33.5-55.7 33.5-41.3 0-63-24.2-63-65.3h185.1c.3-4.2.6-8.7.6-13.2zM390.4 274c2.3-33.7 24.7-54.8 58.5-54.8 35.4 0 53.2 20.8 56.2 54.8H390.4z"></path></svg><span style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 10.5px 'Nunito',var(--font-body);color:#4a5fc1">jaredsim1</span></span>
+          <span style="font-size:17px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);white-space:nowrap">Behance</span>
+        </a>
+        <a href="https://www.instagram.com/captain_arthead/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:6px;min-width:0;color:#4a5fc1;text-decoration:none">
+          <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1/1;border-radius:6px;border:1px solid rgba(26,63,214,.35);background:#fcfcfa"><svg viewBox="0 0 448 512" width="34" height="34" fill="#1a3fd6" aria-hidden="true" style="display:block;"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg><span style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 10.5px 'Nunito',var(--font-body);color:#4a5fc1">@captain_arthead</span></span>
+          <span style="font-size:17px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);white-space:nowrap">Instagram</span>
+        </a>
+      </div>
     </div>
   </sc-if>
 </div>
 <sc-if value="{{ mDetail }}" hint-placeholder-val="{{ false }}">
-  <div style="position:fixed;inset:0;z-index:30;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fcfcfa;color:#1a3fd6;font-family:'Nunito',var(--font-body)">
+  <div style="position:fixed;inset:0;z-index:30;animation:mIn .5s ease both;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fcfcfa;color:#1a3fd6;font-family:'Nunito',var(--font-body)">
     <div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;padding:12px 16px;background:rgba(252,252,250,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(26,63,214,.12)">
       <button onClick="{{ mClose }}" style="background:none;border:1px solid #1a3fd6;color:#1a3fd6;border-radius:8px;min-height:44px;padding:0 14px;font:600 14px 'Nunito',var(--font-body);cursor:pointer">← Back</button>
     </div>
@@ -100,12 +154,16 @@
               <div onPointerDown="{{ thumbDown }}" style="position:absolute;left:4px;width:12px;top:{{ thumbTop }};height:{{ thumbH }};border-radius:999px;background:#1a3fd6;cursor:grab;box-shadow:0 0 0 3px #fcfcfa"></div>
             </div>
   </sc-if>
+      <div aria-hidden="true" style="position:absolute;left:0;right:0;top:{{ bnTop }};height:{{ bnH }};background:url('assets/banner-strip.webp') center top/auto 100% no-repeat;pointer-events:none;opacity:{{ headOp }};transition:opacity .6s ease .3s"></div>
       <div ref="{{ frameA }}" style="position:absolute;left:50%;top:50%;width:1280px;height:{{ stageH }};transform:{{ stageTf }};overflow:hidden;color:#1a3fd6;font-family:'Nunito',var(--font-body)">
-        <div style="position:absolute;left:50%;top:calc(100% - 280px);z-index:0;width:762px;height:709px;transform:{{ headTf }};transform-origin:50% 55%;opacity:{{ headOp }};transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .7s ease .25s;pointer-events:none">
+        <div style="position:absolute;left:50%;top:83px;z-index:8;width:279px;height:155px;margin-left:-139.5px;clip-path:polygon(-80px -240px,359px -240px,357.5px 155.4px,351.5px 155.4px,345.5px 155.4px,339.5px 155.4px,333.5px 155.4px,327.5px 155.4px,321.5px 155.4px,315.5px 155.4px,309.5px 155.4px,303.5px 155.4px,297.5px 155.4px,291.5px 155.4px,285.5px 155.4px,279.5px 155.4px,273.5px 155.4px,267.5px 155.4px,261.5px 154.7px,255.5px 154.7px,249.5px 154.7px,243.5px 154.7px,237.5px 154.7px,231.5px 154.7px,225.5px 154.7px,219.5px 154.7px,213.5px 154.7px,207.5px 154.7px,201.5px 154.7px,195.5px 154.7px,189.5px 154px,183.5px 154px,177.5px 154px,171.5px 154px,165.5px 154px,159.5px 154px,153.5px 154px,147.5px 154px,141.5px 154px,135.5px 154px,129.5px 154px,123.5px 153.4px,117.5px 153.4px,111.5px 153.4px,105.5px 153.4px,99.5px 153.4px,93.5px 153.4px,87.5px 153.4px,81.5px 153.4px,75.5px 153.4px,69.5px 153.4px,63.5px 153.4px,57.5px 153.4px,51.5px 153.4px,45.5px 153.4px,39.5px 153.4px,33.5px 153.4px,27.5px 153.4px,21.5px 153.4px,15.5px 153.4px,9.5px 153.4px,3.5px 153.4px,-2.5px 153.4px,-8.5px 153.4px,-14.5px 153.4px,-20.5px 153.4px,-26.5px 153.4px,-32.5px 153.4px,-38.5px 153.4px,-44.5px 153.4px,-50.5px 153.4px,-56.5px 153.4px,-62.5px 153.4px,-68.5px 153.4px,-74.5px 153.4px,-80.5px 154px);pointer-events:none;opacity:{{ headOp }};transition:opacity .5s ease .2s">
+        <div style="height:100%;transform:{{ headTf }};transition:transform .45s cubic-bezier(.3,1.45,.5,1)">
+        <div style="height:100%;transform:{{ shyTf }};transition:transform .45s cubic-bezier(.4,0,.2,1)">
+        <div style="height:100%;animation:pkUp 1.1s cubic-bezier(.3,1.25,.5,1) .35s both">
           
-        <svg viewBox="0 0 516 480" width="762" height="709" style="display:block;overflow:visible">
-            <ellipse cx="256" cy="302" rx="142" ry="137" fill="#fcfcfa"></ellipse>
-            <ellipse cx="250" cy="172" rx="116" ry="82" fill="#fcfcfa"></ellipse>
+        <svg viewBox="40 60 450 250" width="279" height="155" style="display:block;overflow:visible">
+            
+            <image href="assets/face-fill.webp" x="0" y="0" width="516" height="480"></image>
             <image href="assets/face-hd.png" x="0" y="0" width="516" height="480"></image>
             <g transform="{{ browTf }}">
               <path d="M158 270Q178 246 214 258" stroke="#1a3fd6" stroke-width="8.5" stroke-linecap="round" fill="none"></path>
@@ -119,14 +177,16 @@
             <g transform="translate(242 382)"><g style="transform:{{ mouthTf }};transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.3,1.7,.5,1)"><ellipse cx="0" cy="0" rx="17" ry="23" fill="#1a3fd6"></ellipse><ellipse cx="0" cy="5" rx="9" ry="12" fill="#fcfcfa"></ellipse></g></g>
             <g transform="{{ starL }}"><g style="transform:{{ starTf }};transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.7,.5,1)"><path d="M0 -25C3 -7 7 -3 25 0C7 3 3 7 0 25C-3 7 -7 3 -25 0C-7 -3 -3 -7 0 -25Z" fill="#1a3fd6" stroke="#1a3fd6" stroke-width="4" stroke-linejoin="round"></path></g></g>
             <g transform="{{ starR }}"><g style="transform:{{ starTf }};transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.7,.5,1)"><path d="M0 -25C3 -7 7 -3 25 0C7 3 3 7 0 25C-3 7 -7 3 -25 0C-7 -3 -3 -7 0 -25Z" fill="#1a3fd6" stroke="#1a3fd6" stroke-width="4" stroke-linejoin="round"></path></g></g>
-          </svg></div>
+          </svg></div></div></div></div>
+        <svg viewBox="0 0 1280 340" width="1280" height="340" style="position:absolute;left:0;top:0;z-index:9;overflow:visible;pointer-events:none;opacity:{{ headOp }};transition:opacity .6s ease .3s"><defs><filter id="pkRough" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="340"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="0.95" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs><g filter="url(#pkRough)"><g transform="translate(413.1 203.92) scale(0.82)"><path d="M92 30C100 27.5 116 27.5 124 29.5A8.5 8.5 0 0 1 124 46.5C116 47 100 47 92 46Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M22 42.5A9.0 9.0 0 0 1 40 42.5L40 55.0A9.0 9.0 0 0 1 22 55.0Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M40 39.0A10.5 10.5 0 0 1 61 39.0L61 60.5A10.5 10.5 0 0 1 40 60.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M61 36.5A10.5 10.5 0 0 1 82 36.5L82 63.5A10.5 10.5 0 0 1 61 63.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M82 39.0A10.5 10.5 0 0 1 103 39.0L103 60.5A10.5 10.5 0 0 1 82 60.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path></g><g transform="translate(866.9 203.92) scale(-0.82 0.82)"><path d="M92 30C100 27.5 116 27.5 124 29.5A8.5 8.5 0 0 1 124 46.5C116 47 100 47 92 46Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M22 42.5A9.0 9.0 0 0 1 40 42.5L40 55.0A9.0 9.0 0 0 1 22 55.0Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M40 39.0A10.5 10.5 0 0 1 61 39.0L61 60.5A10.5 10.5 0 0 1 40 60.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M61 36.5A10.5 10.5 0 0 1 82 36.5L82 63.5A10.5 10.5 0 0 1 61 63.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path><path d="M82 39.0A10.5 10.5 0 0 1 103 39.0L103 60.5A10.5 10.5 0 0 1 82 60.5Z" fill="#fcfcfa" stroke="#1a3fd6" stroke-width="6.1" stroke-linejoin="round"></path></g></g></svg>
         <div style="position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:24px 32px;pointer-events:none">
           <div style="font-weight:400;font-size:22px;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Jared Sim <span style="color:#4a5fc1;font-weight:400">· Product Designer, Singapore</span></div>
           <div style="display:flex;gap:28px;align-items:center;pointer-events:auto"><button onClick="{{ goWork }}" style="background:none;border:0;padding:2px 2px 4px;color:{{ workFg }};font-size:22px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);cursor:pointer;white-space:nowrap;transition:color .2s" style-hover="color:#1a3fd6">Work</button><button onClick="{{ goAbout }}" style="background:none;border:0;padding:2px 2px 4px;color:{{ aboutFg }};font-size:22px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);cursor:pointer;white-space:nowrap;transition:color .2s" style-hover="color:#1a3fd6">About</button><button onClick="{{ goContact }}" style="background:none;border:0;padding:2px 2px 4px;color:{{ contactFg }};font-size:22px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);cursor:pointer;white-space:nowrap;transition:color .2s" style-hover="color:#1a3fd6">Contact</button></div>
         </div>
         <sc-if value="{{ aCats }}" hint-placeholder-val="{{ true }}">
         <div style="position:absolute;inset:0;opacity:{{ aFade }};transition:opacity .7s ease .25s;pointer-events:{{ aPe }}">
-          <div style="position:absolute;left:50%;top:104px;transform:translateX(-50%);z-index:6;display:flex;gap:28px;white-space:nowrap">
+          <h1 style="position:absolute;left:50%;top:238px;transform:translateX(-50%);z-index:6;margin:0;font-size:50px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body);pointer-events:none">Work</h1>
+          <div style="position:absolute;left:50%;top:306px;transform:translateX(-50%);z-index:6;display:flex;gap:28px;white-space:nowrap">
             <sc-for list="{{ menuItems }}" as="c" hint-placeholder-count="5">
               <button onClick="{{ c.pick }}" style="background:none;border:0;padding:2px 2px 4px;color:{{ c.fg }};font-size:22px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);cursor:pointer;white-space:nowrap;transition:color .2s" style-hover="color:#1a3fd6">{{ c.disc }}</button>
             </sc-for>
@@ -134,7 +194,7 @@
           <div style="position:absolute;left:50%;top:240px;width:320px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;pointer-events:none">
           </div>
 
-          <div ref="{{ gridRef }}" onScroll="{{ onScrollA }}" style="position:absolute;left:0;right:0;top:160px;bottom:0;overflow-y:auto;scrollbar-width:none;-webkit-mask-image:{{ maskA }};mask-image:{{ maskA }}">
+          <div ref="{{ gridRef }}" onScroll="{{ onScrollA }}" style="position:absolute;left:0;right:0;top:348px;bottom:0;overflow-y:auto;scrollbar-width:none;-webkit-mask-image:{{ maskA }};mask-image:{{ maskA }}">
             
           <div style="position:relative;height:{{ innerH }};margin-top:{{ innerMt }};transition:margin-top .5s cubic-bezier(.2,.8,.2,1)">
               <sc-for list="{{ cardsA }}" as="p" hint-placeholder-count="4">
@@ -142,7 +202,7 @@
                   <span style="position:relative;display:block;aspect-ratio:23/15;border-radius:6px;overflow:hidden;box-shadow:{{ p.edge }};background:{{ p.thumb }}">
                     <sc-if value="{{ p.hasOrg }}"><span style="position:absolute;right:12px;bottom:12px;box-sizing:border-box;width:106px;height:53px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 8px;border-radius:6px;background:rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(10,20,60,.18);pointer-events:none"><span style="font:800 8px/1 'Nunito',var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:#4a5fc1">{{ p.orgKind }}</span><img src="{{ p.orgLogo }}" alt="{{ p.orgName }}" style="display:block;width:90px;height:27px;object-fit:contain;object-position:center"></span></sc-if>
                   </span>
-                  <span style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-width:0"><span style="font-size: {{ p.fs }}; line-height: 1.4; font-family: 'Beth Ellen',var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding: 2px 0 8px; margin: -2px 0 -8px; width: 200px; height: 45px">{{ p.title }}</span></span>
+                  <span style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-width:0"><span style="font-size: {{ p.fs }}; line-height: 1.4; font-family: 'Beth Ellen',var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding: 2px 0 8px; margin: -2px 0 -8px; width: 100%; height: 45px">{{ p.title }}</span></span>
                   <span style="margin-top:-4px;font:600 12px/1.3 'Nunito',var(--font-body);color:#4a5fc1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.tagLine }}</span>
                 </button>
               </sc-for>
@@ -151,23 +211,39 @@
         </sc-if>
         
         <sc-if value="{{ aboutOn }}" hint-placeholder-val="{{ false }}">
-          <div style="position:absolute;right:50px;top:230px;width:315px;padding:12px 12px 42px;background:#fff;border-radius:4px;transform:rotate(2.5deg);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 36px -20px rgba(26,63,214,.4)">
-            <div onClick="{{ toggleDoodle }}" onMouseMove="{{ doodleMove }}" style="position:relative;width:100%;aspect-ratio:2/3;overflow:hidden;border-radius:2px;cursor:pointer"><img src="assets/jared-about-plain.png" alt="Jared at a desk with prototypes and tools" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:80% 40%"><img src="assets/jared-about-doodle.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:80% 40%;clip-path:{{ doodleClip }};transition:clip-path 2.6s cubic-bezier(.45,0,.25,1)"><img ref="{{ hoverRef }}" src="assets/jared-about-doodle.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:80% 40%;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)"></div>
+          <h1 style="position:absolute;left:50%;top:238px;transform:translateX(-50%);z-index:6;margin:0;font-size:50px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body);pointer-events:none">About me</h1>
+          <div style="position:absolute;right:129px;top:{{ abPhotoTop }};width:260px;padding:11px 11px 40px;background:#fff;border-radius:4px;transform:rotate(2.5deg);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 36px -20px rgba(26,63,214,.4)">
+            <div style="position:relative;width:100%;aspect-ratio:2/3;border-radius:2px"><div style="position:absolute;inset:0;overflow:hidden;border-radius:2px"><img src="assets/jared-about-plain.png" alt="Jared at a desk with prototypes and tools" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:80% 40%"><img src="assets/jared-about-doodle-blue.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:80% 40%;clip-path:{{ doodleClip }};transition:clip-path 2.6s cubic-bezier(.45,0,.25,1)"></div><sc-if value="{{ stkOn }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 544 508" aria-label="Peel the sticker" onPointerDown="{{ stkDown }}" onPointerEnter="{{ stkEnter }}" onPointerLeave="{{ stkLeave }}" style="position:absolute;left:22.00%;top:14.28%;width:51.81%;height:32.34%;overflow:visible;cursor:grab;touch-action:none;transform:{{ stkFly }};opacity:{{ stkOp }};transition:transform .55s cubic-bezier(.5,0,.8,.4),opacity .55s ease-in;filter:drop-shadow(0 1.5px 1.5px rgba(10,20,60,.3))"><defs><clipPath id="stkF" clipPathUnits="userSpaceOnUse"><polygon points="{{ stk.front }}"></polygon></clipPath><clipPath id="stkB" clipPathUnits="userSpaceOnUse"><polygon points="{{ stk.flap }}"></polygon></clipPath></defs><image href="assets/sticker-face.webp" x="0" y="0" width="544" height="508" clip-path="url(#stkF)"></image><g transform="{{ stk.m }}" style="filter:drop-shadow(-3px 4px 4px rgba(10,20,60,.28))"><image href="assets/sticker-back.webp" x="0" y="0" width="544" height="508" clip-path="url(#stkB)"></image></g></svg></sc-if></div>
             <div style="position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:22px;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">that’s me!</div>
           </div>
-          <div style="position:absolute;left:32px;top:96px;bottom:0;width:600px;overflow-y:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 60px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 60px),transparent 100%)">
-          <div style="display:block;padding:8px 0 80px 10px;color:#1a3fd6">
+          <div style="position:absolute;left:129px;top:{{ abTop }};bottom:0;width:708px;overflow:visible">
+          <div style="display:block;padding:8px 0 8px 0;color:#1a3fd6">
             <div style="display:block">
-              <div style="float:right;width:590px;height:{{ aboutShapeH }};shape-outside:{{ aboutShape }};shape-margin:8px;pointer-events:none"></div>
-              <h1 style="margin:0 0 14px;font-size:60px;font-weight:400;line-height:1.4;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">About me</h1>
-              <p style="margin:0;font-size:18px;line-height:1.6;color:#1a3fd6;text-wrap:pretty">I’m Jared, a designer based in Singapore, and I’m a lot of “-ers”. A listener and an observer first: I work closely with users to pick up the behaviours and needs they don’t say out loud. Then a communicator, an iterator and a tinkerer, testing ideas early and often until something unexpected turns up. It’s a simple way of working, but it’s how I naturally get along with people, and it lands on solutions that solve the client’s real problem without compromise.</p>
-              <h2 style="margin:28px 0 8px;font-size:32px;font-weight:400;line-height:1.4;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Experience</h2>
-              <div style="margin-left:5px;padding-left:20px;border-left:1.5px solid rgba(26,63,214,.35)">
-                <sc-for list="{{ aboutBrief }}" as="x" hint-placeholder-count="5">
-                  <div style="position:relative;padding:0 0 16px">
-                    <span style="position:absolute;left:-26.5px;top:12px;width:10px;height:10px;border-radius:50%;background:#fcfcfa;border:1.5px solid #1a3fd6;box-sizing:border-box"></span>
-                    <div style="font-size:22px;line-height:1.4;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body);padding:4px 0 6px">{{ x.org }}</div>
-                    <div style="font-size:14px;line-height:1.4;color:#4a5fc1">{{ x.role }} · {{ x.yr }}</div>
+              <div style="float:right;width:0;height:0;pointer-events:none"></div>
+              <h2 style="margin:0 0 6px;font-size:27px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Who I am</h2>
+              <p style="margin:0;font-size:17px;line-height:1.43;color:#1a3fd6;text-wrap:pretty">I’m Jared, a Singapore-based designer who’s a lot of “-ers”. A listener and observer first, I work closely with users to pick up the needs they don’t say out loud. Then a communicator, iterator and tinkerer, I test ideas early and often until something unexpected turns up, and land on solutions that solve the real problem instead of the obvious one.</p>
+              <div style="margin-top:{{ abGap1 }}">
+                  <h2 style="margin:0 0 6px;font-size:27px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Education</h2>
+                  <div style="display:grid;grid-template-columns:300px auto;justify-content:start">
+                  <sc-for list="{{ aboutEdu }}" as="e" hint-placeholder-count="1">
+                    <div style="min-width:0">
+                      <div style="font-size:16px;line-height:1.35;color:#1a3fd6">{{ e.org }}</div>
+                      <div style="margin-top:2px;font-size:13.5px;line-height:1.35;color:#4a5fc1">{{ e.role }}</div>
+                      <div style="margin-top:1px;font-size:12.5px;line-height:1.35;color:#7f8dd6">{{ e.when }}</div>
+                    </div>
+                  </sc-for>
+                  </div>
+              </div>
+              <h2 style="margin:{{ abGap2 }} 0 6px;font-size:27px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Experience</h2>
+              <div style="position:relative;display:grid;grid-template-columns:repeat(7,100px);grid-template-rows:auto 16px auto;margin-top:0">
+                <div style="grid-row:2;grid-column:1 / -1;align-self:center;height:2.5px;border-radius:2px;background:#1a3fd6"></div>
+                <sc-for list="{{ aboutJobs }}" as="j" hint-placeholder-count="6">
+                  <div style="grid-row:{{ j.row }};grid-column:{{ j.col }};align-self:{{ j.align }};position:relative;min-width:0;padding:{{ j.pad }}">
+                    <div style="position:absolute;left:-1px;width:2px;background:#c9d0f2;top:{{ j.stemTop }};bottom:{{ j.stemBottom }}"></div>
+                    <div style="position:absolute;left:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:#fcfcfa;border:2.5px solid #1a3fd6;top:{{ j.dotTop }};bottom:{{ j.dotBottom }}"></div>
+                    <div style="font-size:16px;line-height:1.35;color:#1a3fd6;white-space:nowrap">{{ j.org }}</div>
+                    <div style="margin-top:2px;font-size:13.5px;line-height:1.35;color:#4a5fc1">{{ j.role }}</div>
+                    <div style="margin-top:1px;font-size:12.5px;line-height:1.35;color:#7f8dd6">{{ j.when }}</div>
                   </div>
                 </sc-for>
               </div>
@@ -176,24 +252,22 @@
           </div>
         </sc-if>
         <sc-if value="{{ contactOn }}" hint-placeholder-val="{{ false }}">
-          <div style="position:absolute;left:50%;top:96px;width:520px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
-            <h1 style="margin:0;font-size:52px;font-weight:400;line-height:1.4;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body)">Contact me</h1>
-            
+          <h1 style="position:absolute;left:50%;top:238px;transform:translateX(-50%);z-index:6;margin:0;font-size:50px;font-weight:400;line-height:1.35;color:#1a3fd6;font-family:'Beth Ellen',var(--font-body);pointer-events:none">Contact me</h1>
+          <div style="position:absolute;left:50%;top:{{ cTop }};width:520px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+            <p style="margin:0;font-size:18px;line-height:1.55;color:#4a5fc1;text-wrap:balance">Whether it’s a role, a project or just a chat about design, I’d love to hear from you.</p>
+            <button onClick="{{ copyEmail }}" title="Copy my email" style="margin-top:14px;background:none;border:0;padding:4px 10px 10px;cursor:pointer;color:#1a3fd6;font-size:40px;line-height:1.3;font-family:'Beth Ellen',var(--font-body);white-space:nowrap;border-bottom:2px dashed rgba(26,63,214,.35);border-radius:0" style-hover="border-bottom-color:#1a3fd6">studiojarhead@gmail.com</button>
+            <span style="margin-top:-4px;font-size:13px;line-height:1.3;color:{{ emailHintFg }};font-weight:600;letter-spacing:.02em;transition:color .2s">{{ emailHint }}</span>
           </div>
-          <a href="mailto:studiojarhead@gmail.com" style="position:absolute;left:240px;top:450px;width:176px;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:8px;color:#4a5fc1;text-decoration:none" style-hover="background:#eef1fd;color:#1a3fd6">
-            <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/3;border-radius:6px;border:1px solid rgba(26,63,214,.35);background:#fcfcfa"><span style="width:52px;height:52px;background:#1a3fd6;-webkit-mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/regular/envelope.svg') center/contain no-repeat;mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/regular/envelope.svg') center/contain no-repeat"></span><span style="font:700 12px 'Nunito',var(--font-body);color:#4a5fc1">studiojarhead@gmail.com</span></span>
-            <span style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><span style="font-size:19px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);white-space:nowrap;padding:2px 0 8px;margin:-2px 0 -8px">Email</span></span>
-          </a>
-          <a href="https://www.linkedin.com/in/sim-jared/" target="_blank" rel="noopener" style="position:absolute;left:335px;top:250px;width:176px;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:8px;color:#4a5fc1;text-decoration:none" style-hover="background:#eef1fd;color:#1a3fd6">
-            <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/3;border-radius:6px;border:1px solid rgba(26,63,214,.35);background:#fcfcfa"><span style="width:52px;height:52px;background:#1a3fd6;-webkit-mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/linkedin.svg') center/contain no-repeat;mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/linkedin.svg') center/contain no-repeat"></span><span style="font:700 12px 'Nunito',var(--font-body);color:#4a5fc1">sim-jared</span></span>
+          <a href="https://www.linkedin.com/in/sim-jared/" target="_blank" rel="noopener" style="position:absolute;left:440px;top:{{ cCardY }};width:176px;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:8px;color:#4a5fc1;text-decoration:none" style-hover="background:#eef1fd;color:#1a3fd6">
+            <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/3;border-radius:6px;border:1px solid rgba(26,63,214,.35);background:#fcfcfa"><svg viewBox="0 0 448 512" width="52" height="52" fill="#1a3fd6" aria-hidden="true" style="display:block;"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg><span style="font:700 12px 'Nunito',var(--font-body);color:#4a5fc1">sim-jared</span></span>
             <span style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><span style="font-size:19px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);white-space:nowrap;padding:2px 0 8px;margin:-2px 0 -8px">LinkedIn</span></span>
           </a>
-          <a href="https://www.behance.net/jaredsim1" target="_blank" rel="noopener" style="position:absolute;left:930px;top:250px;width:176px;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:8px;color:#4a5fc1;text-decoration:none" style-hover="background:#eef1fd;color:#1a3fd6">
-            <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/3;border-radius:6px;border:1px solid rgba(26,63,214,.35);background:#fcfcfa"><span style="width:52px;height:52px;background:#1a3fd6;-webkit-mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/behance.svg') center/contain no-repeat;mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/behance.svg') center/contain no-repeat"></span><span style="font:700 12px 'Nunito',var(--font-body);color:#4a5fc1">jaredsim1</span></span>
+          <a href="https://www.behance.net/jaredsim1" target="_blank" rel="noopener" style="position:absolute;left:640px;top:{{ cCardY }};width:176px;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:8px;color:#4a5fc1;text-decoration:none" style-hover="background:#eef1fd;color:#1a3fd6">
+            <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/3;border-radius:6px;border:1px solid rgba(26,63,214,.35);background:#fcfcfa"><svg viewBox="0 0 576 512" width="52" height="52" fill="#1a3fd6" aria-hidden="true" style="display:block;"><path d="M232 237.2c31.8-15.2 48.4-38.2 48.4-74 0-70.6-52.6-87.8-113.3-87.8H0v354.4h171.8c64.4 0 124.9-30.9 124.9-102.9 0-44.5-21.1-77.4-64.7-89.7zM77.9 135.9H151c28.1 0 53.4 7.9 53.4 40.5 0 30.1-19.7 42.2-47.5 42.2h-79v-82.7zm83.3 233.7H77.9V272h84.9c34.3 0 56 14.3 56 50.6 0 35.8-25.9 47-57.6 47zm358.5-240.7H376V94h143.7v34.9zM576 305.2c0-75.9-44.4-139.2-124.9-139.2-78.2 0-131.3 58.8-131.3 135.8 0 79.9 50.3 134.7 131.3 134.7 61.3 0 101-27.6 120.1-86.3H509c-6.7 21.9-34.3 33.5-55.7 33.5-41.3 0-63-24.2-63-65.3h185.1c.3-4.2.6-8.7.6-13.2zM390.4 274c2.3-33.7 24.7-54.8 58.5-54.8 35.4 0 53.2 20.8 56.2 54.8H390.4z"></path></svg><span style="font:700 12px 'Nunito',var(--font-body);color:#4a5fc1">jaredsim1</span></span>
             <span style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><span style="font-size:19px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);white-space:nowrap;padding:2px 0 8px;margin:-2px 0 -8px">Behance</span></span>
           </a>
-          <a href="https://www.instagram.com/captain_arthead/" target="_blank" rel="noopener" style="position:absolute;left:1025px;top:450px;width:176px;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:8px;color:#4a5fc1;text-decoration:none" style-hover="background:#eef1fd;color:#1a3fd6">
-            <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/3;border-radius:6px;border:1px solid rgba(26,63,214,.35);background:#fcfcfa"><span style="width:52px;height:52px;background:#1a3fd6;-webkit-mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/instagram.svg') center/contain no-repeat;mask:url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/instagram.svg') center/contain no-repeat"></span><span style="font:700 12px 'Nunito',var(--font-body);color:#4a5fc1">@captain_arthead</span></span>
+          <a href="https://www.instagram.com/captain_arthead/" target="_blank" rel="noopener" style="position:absolute;left:840px;top:{{ cCardY }};width:176px;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:8px;color:#4a5fc1;text-decoration:none" style-hover="background:#eef1fd;color:#1a3fd6">
+            <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/3;border-radius:6px;border:1px solid rgba(26,63,214,.35);background:#fcfcfa"><svg viewBox="0 0 448 512" width="52" height="52" fill="#1a3fd6" aria-hidden="true" style="display:block;"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg><span style="font:700 12px 'Nunito',var(--font-body);color:#4a5fc1">@captain_arthead</span></span>
             <span style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><span style="font-size:19px;line-height:1.4;font-family:'Beth Ellen',var(--font-body);white-space:nowrap;padding:2px 0 8px;margin:-2px 0 -8px">Instagram</span></span>
           </a>
         </sc-if>
@@ -314,8 +388,8 @@ class Component extends DCLogic {
   // Mirrored slots around x=640. Each pair is [offset from centre, y]; an odd count puts one card dead centre on top.
   slotsA() {
     const n = this.orderA().length, C = 640, out = [];
-    // Same rhythm as the featured arc: inner card higher, outer card 40px lower, repeated down the sides, widening as the head widens.
-    for (let r = 0; out.length < n; r++) { const y = 215 + 370 * r; out.push([C - 415, y], [C + 415, y]); }
+    // Two columns either side of the centre line, rows 412px apart.
+    for (let r = 0; out.length < n; r++) { const y = 215 + 412 * r; out.push([C - 272, y], [C + 272, y]); }
     return out.slice(0, n);
   }
   // Client organisations: internship, collaboration and freelance projects, shown as a badge on each card.
@@ -332,10 +406,12 @@ class Component extends DCLogic {
     return o ? { hasOrg: true, orgKind: o[0], orgName: o[1], orgLogo: 'assets/logos/' + o[2] + '.png', orgH: o[3] + 'px' } : { hasOrg: false };
   }
   frameA = React.createRef();
+  mScRef = React.createRef();
+  mOnScroll = e => { const c = e.currentTarget.scrollTop >= (this.mCollapseAt || 80) - 1; if (c !== !!this.state.mCol) this.setState({ mCol: c }); };
   cardA(p, [x, y]) {
     const sh = { 'UI / UX': 'UX', 'Brand / graphic': 'Graphic', 'Product': 'Product' };
     const big = true;
-    return { ...p, ...this.orgFields(p), left: x + 'px', top: y + 'px', w: big ? '426px' : '170px', fs: big ? '26px' : '19px',
+    return { ...p, ...this.orgFields(p), left: x + 'px', top: y + 'px', w: big ? '490px' : '170px', fs: big ? '26px' : '19px',
       tagLine: [p.disc, ...(p.tags || [])].map(d => sh[d] || d).join(' · '),
       edge: p.cover ? 'none' : 'inset 0 0 0 1px rgba(26,63,214,.35)',
       thumb: p.cover ? `url('${p.cover}') 38% 50%/cover no-repeat, #f1f1f1` : 'repeating-linear-gradient(135deg,rgba(26,63,214,.1) 0 6px,rgba(26,63,214,.03) 6px 12px)',
@@ -465,10 +541,69 @@ class Component extends DCLogic {
     if (el) { el.style.webkitMaskImage = m; el.style.maskImage = m; }
     this.rafT = this.trail.length ? setTimeout(this.tickTrail, 16) : null;
   };
+  // The face sticker on the About photo: drag (or click) to peel it off, which reveals the drawing and makes him react.
+  STK = { W: 544, H: 508, cx: 0, cy: 508, ux: 0.9117, uy: -0.4108, full: 711 };
+  peelTo(to, ms, done) {
+    cancelAnimationFrame(this._peelRaf);
+    const from = this.state.stkD || 0, t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - t, 3);
+      this.setState({ stkD: from + (to - from) * e });
+      if (t < 1) this._peelRaf = requestAnimationFrame(step); else if (done) done();
+    };
+    this._peelRaf = requestAnimationFrame(step);
+  }
+  peelOff() {
+    if (this.state.stkPeeling) return;
+    this.setState({ stkPeeling: true });
+    this.peelTo(this.STK.full, 520, () => {
+      this.setState({ stkFlying: true }); this.revealAbout();
+      this.tStk = setTimeout(() => this.setState({ stkGone: true }), 600);
+    });
+  }
+  revealAbout() {
+    if (this.state.doodle) return;
+    clearTimeout(this.tHype); this.setState({ doodle: true });
+    this.tHype = setTimeout(() => { this.setState({ hype: true }); this.tHype = setTimeout(() => this.setState({ hype: false }), 2800); }, 80);
+  }
+  stkDown = e => {
+    if (this.state.stkGone || this.state.stkPeeling) return;
+    e.preventDefault(); e.stopPropagation();
+    const r = e.currentTarget.getBoundingClientRect(), sx = this.STK.W / r.width, sy = this.STK.H / r.height;
+    const d0 = this.state.stkD || 0, x0 = e.clientX, y0 = e.clientY; let moved = 0;
+    cancelAnimationFrame(this._peelRaf); this.stkDrag = true;
+    const move = ev => {
+      const dx = (ev.clientX - x0) * sx, dy = (ev.clientY - y0) * sy; moved = Math.max(moved, Math.hypot(dx, dy));
+      this.setState({ stkD: Math.max(0, Math.min(this.STK.full, d0 + (dx * this.STK.ux + dy * this.STK.uy) * 0.75)) });
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); this.stkDrag = false;
+      if (moved < 8 || (this.state.stkD || 0) > this.STK.full * 0.4) this.peelOff(); else this.peelTo(0, 320);
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+  };
+  stkEnter = () => { if (!this.state.stkGone && !this.state.stkPeeling && !this.stkDrag) this.peelTo(205, 260); };
+  stkLeave = () => { if (!this.state.stkGone && !this.state.stkPeeling && !this.stkDrag) this.peelTo(0, 260); };
+  copyEmail = () => {
+    const t = 'studiojarhead@gmail.com';
+    const done = () => {
+      clearTimeout(this.tCopy); clearTimeout(this.tHype);
+      this.setState({ copied: true, hype: true });
+      this.tHype = setTimeout(() => this.setState({ hype: false }), 1600);
+      this.tCopy = setTimeout(() => this.setState({ copied: false }), 2000);
+    };
+    const fallback = () => {
+      const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  };
   goPage(page) {
     this.trail = []; if (this.state.doodle) this.setState({ doodle: false });
+    cancelAnimationFrame(this._peelRaf); clearTimeout(this.tStk); this.setState({ stkD: 0, stkGone: false, stkFlying: false, stkPeeling: false });
     if (this.state.diveA != null) this.diveOut('d', 'diveA', 'detailA');
     this.setState({ page, menuOpen: false }); this.ev('head:look', { id: 'd', at: null });
+    if (this.mScRef.current) this.mScRef.current.scrollTop = 0;
   }
   renderVals() {
     const fitK = this.state.fitK || 1;
@@ -480,13 +615,36 @@ class Component extends DCLogic {
     const mob = !!this.state.mobile, sh = { 'UI / UX': 'UX', 'Brand / graphic': 'Graphic', 'Product': 'Product' };
     const mCopy = this.state.catA ? (this.catCopy[this.state.catA] || { head: this.state.catA, desc: '' }) : { head: 'Hi, I’m Jared.', desc: 'Welcome to my portfolio. I do a bit of everything. Graphic designer, product designer, experience designer… so let’s just say that I’m a lot of “-ers”.' };
     const extra = {
-      isMobile: mob, notMobile: !mob,
-      doodleClip: this.state.doodle ? 'circle(150% at 50% 38%)' : 'circle(0% at 50% 38%)', toggleDoodle: () => { if (this.state.doodle) return; clearTimeout(this.tHype); this.setState({ doodle: true }); this.tHype = setTimeout(() => { this.setState({ hype: true }); this.tHype = setTimeout(() => this.setState({ hype: false }), 2600); }, 1000); },
-      hoverRef: this.hoverRef, doodleMove: e => this.onDoodleMove(e),
+      isMobile: mob, notMobile: !mob, mScRef: this.mScRef,
+      ...(() => { const k = Math.min(0.9, Math.max(0.5, window.innerWidth / 560));
+        const fullH = Math.round(226 * k), miniH = Math.round(106 * k); this.mCollapseAt = fullH - miniH;
+        return { mBnStick: (99 - (fullH - miniH)) + 'px', mChipTop: (99 + miniH - 2) + 'px', mLineH: Math.max(3, 6 * k).toFixed(1) + 'px',
+          mNavLine: this.state.mCol ? 1 : 0, mOnScroll: this.mOnScroll,
+          mBnH: fullH + 'px', mBnTf: `translate(-50%, ${(-44 * k).toFixed(1)}px) scale(${k.toFixed(4)})`,
+          mEmailFs: Math.min(30, Math.floor((Math.min(window.innerWidth, 560) - 56) / 13.6)) + 'px' }; })(),
+      doodleClip: this.state.doodle ? 'circle(150% at 50% 38%)' : 'circle(0% at 50% 38%)', toggleDoodle: () => { if (this.state.doodle) return; clearTimeout(this.tHype); this.setState({ doodle: true }); this.tHype = setTimeout(() => { this.setState({ hype: true }); this.tHype = setTimeout(() => this.setState({ hype: false }), 2800); }, 250); },
+      copyEmail: this.copyEmail, emailHint: this.state.copied ? 'copied!' : (mob ? 'tap to copy' : 'click to copy'), emailHintFg: this.state.copied ? '#1a3fd6' : '#7f8dd6',
+      stkOn: !this.state.stkGone, stkDown: this.stkDown, stkEnter: this.stkEnter, stkLeave: this.stkLeave,
+      stkFly: this.state.stkFlying ? 'translate(70%,-140%) rotate(34deg) scale(.85)' : 'rotate(-5deg)', stkOp: this.state.stkFlying ? 0 : 1,
+      stk: (() => {
+        const { W, H, cx, cy, ux, uy } = this.STK, d = this.state.stkD || 0, box = [[0, 0], [W, 0], [W, H], [0, H]];
+        const side = p => (p[0] - cx) * ux + (p[1] - cy) * uy - d;           // above 0: still stuck down, below 0: peeled up
+        const clip = keep => {
+          const out = [];
+          for (let i = 0; i < 4; i++) {
+            const a = box[i], b = box[(i + 1) % 4], sa = side(a), sb = side(b), ina = keep ? sa >= 0 : sa < 0, inb = keep ? sb >= 0 : sb < 0;
+            if (ina) out.push(a);
+            if (ina !== inb) { const t = sa / (sa - sb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+          }
+          return out.length ? out.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') : '0,0 0,0 0,0';
+        };
+        const k = cx * ux + cy * uy + d;                                       // the fold line: points P with P.u = k
+        return { front: clip(true), flap: clip(false), m: 'matrix(' + [1 - 2 * ux * ux, -2 * ux * uy, -2 * ux * uy, 1 - 2 * uy * uy, 2 * k * ux, 2 * k * uy].map(v => v.toFixed(4)).join(' ') + ')' };
+      })(),
       mWork: !this.state.page, mAbout: this.state.page === 'about', mContact: this.state.page === 'contact',
       mHead: mCopy.head, mDesc: mCopy.desc, mDescLast: 'justify',
-      mDetail: mob && diveA != null,
-      mClose: () => this.setState({ diveA: null, detailA: false }),
+      mDetail: mob && diveA != null && detailA, mFade: diveA != null && this.state.zoomA ? 0 : 1,
+      mClose: () => this.diveOut('d', 'diveA', 'detailA'),
       mChips: [null, 'Product', 'Brand / graphic', 'UI / UX', 'all'].map(d => {
         const on = (this.state.catA || null) === d;
         return { disc: d === 'all' ? 'All' : (d || 'Featured'), count: String(!d ? this.featIdx.length : d === 'all' ? this.mixedIdx.length : this.projects.filter(p => p.disc === d).length).padStart(2, '0'),
@@ -494,27 +652,49 @@ class Component extends DCLogic {
       }),
       mCards: mob ? this.orderA().map(p => ({ ...p, ...this.orgFields(p), tagLine: [p.disc, ...(p.tags || [])].map(d => sh[d] || d).join(' · ') + ' · ' + p.year,
         thumb: `url('${p.cover}') 38% 50%/cover no-repeat, #f1f1f1`,
-        open: () => this.setState({ diveA: p.i, detailA: true }) })) : [],
+        press: diveA === p.i && !detailA ? 'scale(.97)' : 'none',
+        open: () => { if (this.state.diveA != null) return; this.diveIn('d', p.i, 'diveA', 'detailA'); } })) : [],
       aFade: aGone ? 0 : 1, aPe: aGone ? 'none' : 'auto',
       aboutExp: [
         { when: 'Jan 2026 – Present', role: 'Freelance Brand / Graphic Designer', org: 'Self-employed' },
         { when: 'May 2026 – Aug 2026', role: 'User Experience Research Intern', org: 'Ministry of Manpower' },
         { when: 'Aug 2025 – Jan 2026', role: 'User Experience Research Intern', org: 'Versuni (Philips Domestic Appliances)' },
         { when: 'Jul 2025 – Aug 2025', role: 'Design Team Intern', org: 'CushCush' },
-        { when: 'Jan 2025 – Jun 2025', role: 'Merchandise Design and Marketing Intern', org: 'Petmusestudio' },
+        { when: 'Jan 2025 – Jun 2025', role: 'Merchandise Design and Marketing Intern', org: 'PetMuse Studio' },
         { when: 'May 2024 – Aug 2024', role: 'Design Team Intern', org: 'Microtube Technologies' }
       ],
       aboutBrief: [
         { yr: 'May 2026', org: 'Ministry of Manpower', role: 'UX Research Intern' },
         { yr: 'Aug 2025', org: 'Versuni (formerly Philips)', role: 'UX Research Intern' },
         { yr: 'Jul 2025', org: 'CushCush', role: 'Design Intern' },
-        { yr: 'Jan 2025', org: 'Petmusestudio', role: 'Marketing and Product Design Intern' },
+        { yr: 'Jan 2025', org: 'PetMuse Studio', role: 'Marketing and Product Design Intern' },
         { yr: 'May 2024', org: 'Microtube Technologies', role: 'Design Intern' }
       ],
+      aboutTimeline: [
+        { yr: 'May – Aug 2024', org: 'Microtube Technologies', role: 'Design Intern' },
+        { yr: 'Jan – Jun 2025', org: 'PetMuse Studio', role: 'Marketing and Product Design Intern' },
+        { yr: 'Jul – Aug 2025', org: 'CushCush', role: 'Design Intern' },
+        { yr: 'Aug ’25 – Jan ’26', org: 'Versuni (formerly Philips)', role: 'UX Research Intern' },
+        { yr: 'Jan 2026 – now', org: 'Freelance Graphic Designer', role: 'Self-employed' },
+        { yr: 'May – Aug 2026', org: 'Ministry of Manpower', role: 'UX Research Intern' }
+      ].map((x, i, all) => ({ ...x, left: (i * 110.4) + 'px', labTop: i % 2 ? '58px' : '0px', tipTop: i % 2 ? '100%' : 'auto', tipBottom: i % 2 ? 'auto' : '100%', enter: () => this.setState({ tlHover: i }), leave: () => this.setState({ tlHover: null }), roleOp: this.state.tlHover === i ? 1 : 0, roleY: this.state.tlHover === i ? '0' : (i % 2 ? '-4px' : '4px'), dotBg: this.state.tlHover === i ? '#1a3fd6' : '#fcfcfa' })),
+
+      aboutJobs: [
+        { when: 'May – Aug 2024', org: 'Microtube Technologies', role: 'Design Intern' },
+        { when: 'Jan – Jun 2025', org: 'PetMuse Studio', role: 'Marketing and Product Design Intern' },
+        { when: 'Jul – Aug 2025', org: 'CushCush', role: 'Design Intern' },
+        { when: 'Aug 2025 – Jan 2026', org: 'Versuni (formerly Philips)', role: 'UX Research Intern' },
+        { when: 'Jan 2026 – now', org: 'Freelance', role: 'Graphic Designer' },
+        { when: 'May – Aug 2026', org: 'Ministry of Manpower', role: 'UX Research Intern' }
+      ].map((x, i) => { const up = i % 2 === 0; return { ...x, row: up ? 1 : 3, col: (i + 1) + ' / span 2', align: up ? 'end' : 'start',
+          pad: up ? '0 0 6px 12px' : '6px 0 0 12px', stemTop: up ? '0' : '-8px', stemBottom: up ? '-8px' : '0',
+          dotTop: up ? 'auto' : '-14px', dotBottom: up ? '-14px' : 'auto' }; }),
       aboutEdu: [
-        { when: 'Jan 2022 – Present', role: 'Bachelor of Arts in Industrial Design', org: 'National University of Singapore' },
+        { when: 'Jan 2022 – Jan 2027 (expected)', role: 'Bachelor of Arts in Industrial Design', org: 'National University of Singapore' },
         { when: 'Jan 2018 – Dec 2019', role: 'GCE A Levels', org: 'Anglo-Chinese Junior College' }
       ],
+      ...(() => { const E = Math.max(0, (this.state.stageH || 800) - 800), g = Math.min(26, E * 0.12), d = Math.round((E - 2 * g) * 0.42);
+        return { cTop: '323px', cCardY: (630 + Math.round(Math.min(20, E * 0.1))) + 'px', abTop: (296 + d) + 'px', abPhotoTop: (336 + d + g) + 'px', abGap1: (12 + g) + 'px', abGap2: (15 + g) + 'px' }; })(),
       aCats: aShow && !this.state.page, aboutOn: this.state.page === 'about' && aShow, contactOn: this.state.page === 'contact' && aShow,
       workFg: !this.state.page ? '#1a3fd6' : '#7f8dd6', aboutFg: this.state.page === 'about' ? '#1a3fd6' : '#7f8dd6', contactFg: this.state.page === 'contact' ? '#1a3fd6' : '#7f8dd6',
       workBg: !this.state.page ? '#eef1fd' : 'transparent', aboutBg: this.state.page === 'about' ? '#eef1fd' : 'transparent', contactBg: this.state.page === 'contact' ? '#eef1fd' : 'transparent',
@@ -559,7 +739,7 @@ class Component extends DCLogic {
       catDesc: (this.catCopy[this.state.catA] || this.catCopy.all).desc,
       ddTop: '84px',
       innerMt: '0px',
-      maskA: (() => { const a = -26; return `linear-gradient(to bottom,transparent 0,transparent ${a}px,#000 ${a + 50}px,#000 calc(100% - 30px),transparent 100%)`; })(),
+      maskA: 'linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 30px),transparent 100%)',
       sectionsA: (() => {
         const mk = (p, i) => ({ ...p,
           open: () => { this.ev('head:look', { id: 'd', at: null }); this.setState({ menuOpen: false }); this.diveIn('d', i, 'diveA', 'detailA'); },
@@ -591,7 +771,7 @@ class Component extends DCLogic {
         fs: !d ? '28px' : (this.state.catA || null) === d ? '23px' : '21px',
         pick: () => this.setState({ catA: d, menuOpen: false })
       })),
-      innerH: (() => { const sl = this.slotsA(); return (sl.length ? Math.max(...sl.map(s => s[1])) + 175 + 24 : 300) + 'px'; })(),
+      innerH: (() => { const sl = this.slotsA(); return (sl.length ? Math.max(...sl.map(s => s[1])) + 194 + 24 : 300) + 'px'; })(),
       cardsA: (() => { const sl = this.slotsA(); return this.orderA().map((p, k) => this.cardA(p, sl[k])); })(),
       featuredA: this.featIdx.map((i, k) => ({ ...this.projects[i], note: this.notes[i % 5], rot: this.rots[i % 6], open: () => this.diveIn('d', i, 'diveA', 'detailA') })),
       closeA: () => this.diveOut('d', 'diveA', 'detailA'),
@@ -601,22 +781,24 @@ class Component extends DCLogic {
     };
     const n = this.projects.length;
     const p = panel && this.panels[panel];
-    const LK = this.state.look || this.look, blinking = !!this.state.blink, HT = (this.state.stageH || 800) - 505;
+    const LK = this.state.look || this.look, blinking = !!this.state.blink, HS = 0.62, HX = 640 - 139.5 - 40 * 0.62, HT = 83 - 60 * 0.62;
     const pupil = (cx, cy) => {
-      const k = 820 / 516, fx = 230 + cx * k, fy = HT + cy * k, dx = LK.x - fx, dy = LK.y - fy;
+      const fx = HX + cx * HS, fy = HT + cy * HS, dx = LK.x - fx, dy = LK.y - fy;
       const nx = Math.max(-1, Math.min(1, dx / 420)), ny = Math.max(-1, Math.min(1, dy / 300));
       return { x: cx + nx * 18, y: cy + 3 + (ny < 0 ? ny * 15 : ny * 5) + Math.abs(nx) * 2 };
     };
     const pl = pupil(186, 278), pr = pupil(282, 274);
-    const up = Math.max(0, Math.min(1, (HT + 230 * 1.59 - LK.y) / 500));
+    const up = Math.max(0, Math.min(1, (HT + 230 * HS - LK.y) / 500));
     return {
       ...extra,
       aboutShape: (() => { const d = (this.state.stageH || 800) - 800; return 'polygon(590px 0,470px ' + (100 + d) + 'px,460px ' + (111 + d) + 'px,379px ' + (172 + d) + 'px,351px ' + (241 + d) + 'px,324px ' + (317 + d) + 'px,313px ' + (379 + d) + 'px,312px ' + (469 + d) + 'px,345px ' + (470 + d) + 'px,345px ' + (900 + d) + 'px,590px ' + (900 + d) + 'px)'; return 'polygon(590px 0,583px ' + (57 + d) + 'px,448px ' + (103 + d) + 'px,379px ' + (186 + d) + 'px,324px ' + (296 + d) + 'px,310px ' + (350 + d) + 'px,306px ' + (362 + d) + 'px,560px ' + (363 + d) + 'px,560px ' + (392 + d) + 'px,430px ' + (393 + d) + 'px,412px ' + (900 + d) + 'px,590px ' + (900 + d) + 'px)'; })(),
       aboutShapeH: (900 + (this.state.stageH || 800) - 800) + 'px',
+      bnTop: ((window.innerHeight - (this.state.stageH || 800) * fitK) / 2 + 78 * fitK) + 'px', bnH: (168 * fitK) + 'px',
       frameA: this.frameA, stageH: (this.state.stageH || 800) + 'px', pl, pr, stageTf: 'translate(-50%,-50%) scale(' + fitK + ')',
       pupRy: blinking ? 1.5 : 14,
       browTf: 'translate(0 ' + (this.state.hype ? -16 : -up * 7).toFixed(1) + ')',
-      headTf: diveA != null && this.state.zoomA ? 'translate(-50%,-58%) scale(3.4)' : 'translate(-50%,-58%)',
+      headTf: !mob && (diveA != null || this.state.hype) ? 'translateY(-54px)' : 'translateY(0)',
+      shyTf: diveA == null && !this.state.hype && Math.abs(LK.x - 640) < 230 && LK.y < 268 ? 'translateY(58%)' : 'translateY(0)',
       headOp: diveA != null && this.state.zoomA ? 0 : 1,
       starL: 'translate(' + pl.x + ' ' + pl.y + ')', starR: 'translate(' + pr.x + ' ' + pr.y + ')',
       starTf: this.state.hype ? 'scale(1) rotate(0deg)' : 'scale(0) rotate(-90deg)',
